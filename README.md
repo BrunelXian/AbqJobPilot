@@ -1,46 +1,87 @@
+<div align="center">
+
+<img src="src/assets/icons/antigravity-approved-B-dark/abqjobpilot_release_256x256.png" width="96" height="96" alt="AbqJobPilot release logo with a dispatch arrow over a job queue">
+<!-- AGENT-READABLE IMAGE SUMMARY: Official AbqJobPilot release logo. -->
+
 # AbqJobPilot
 
-**1.0.0 · Windows x64 · MIT**
+**A Lightweight, Standalone Execution Platform for Abaqus**
 
-[Installation and release notes](docs/RELEASE_1_0_0.md) · [Package verification](docs/LAUNCH_100_ABQ_PUBLIC_PACKAGE_FIX.md) · [Stable 0.2.2](https://github.com/BrunelXian/AbqJobPilot/tree/main)
+*Built for engineers and AI agents.*
 
-AbqJobPilot is a Windows desktop application for managing Abaqus jobs and keeping the evidence behind each result. Use the GUI to organize Projects, inspect the queue and review job history. Research clients such as VeriCAE can use MCP to look up the same Run and Receipt.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/01-hero-principles-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/01-hero-principles-en-light.svg">
+  <img src="docs/images/01-hero-principles-en-light.svg" width="744" alt="AbqJobPilot is a lightweight execution layer, runs independently of AI frameworks, and offers GUI, CLI and MCP access.">
+</picture>
+<!-- AGENT-READABLE DIAGRAM SUMMARY: Lightweight execution for Abaqus. Standalone operation independent of AI frameworks. Three interfaces: GUI, CLI and MCP. -->
 
-![Native Tk desktop showing the Project selector, navigation, job queue and results](docs/images/native-tk-preview.png)
+**English** · [简体中文](docs/readme/README_CN.md)
 
-*The Native Tk workspace, captured on the 0.5.3 development baseline with an empty profile. Version 1.0.0 retains this interface.*
+[![Platform — Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-386597)](docs/RELEASE_1_0_0.md#install-and-configure)
+[![Interface — GUI](https://img.shields.io/badge/Interface-GUI-237468)](docs/INTERFACES.md#desktop-gui)
+[![Automation — CLI](https://img.shields.io/badge/Automation-CLI-70599C)](docs/INTERFACES.md#command-line)
+[![Protocol — MCP](https://img.shields.io/badge/Protocol-MCP-286E86)](docs/INTERFACES.md#mcp)
+<br>
+[![Release — v1.0.0](https://img.shields.io/badge/Release-v1.0.0-365E94)](https://github.com/BrunelXian/AbqJobPilot/releases/tag/v1.0.0)
+[![License — MIT](https://img.shields.io/badge/License-MIT-96536E)](LICENSE)
+[![Solver — Abaqus](https://img.shields.io/badge/Solver-Abaqus-75612A)](docs/COMPATIBILITY.md#abaqus-execution)
 
-## Get started on Windows
+[Download for Windows](https://github.com/BrunelXian/AbqJobPilot/releases/download/v1.0.0/AbqJobPilot-1.0.0-Windows-x64-Setup.exe) · [Documentation](docs/README.md) · [Source Code](src/)
 
-[Download the Windows x64 installer](https://github.com/BrunelXian/AbqJobPilot/releases/download/v1.0.0/AbqJobPilot-1.0.0-Windows-x64-Setup.exe) · [Release notes and checksums](https://github.com/BrunelXian/AbqJobPilot/releases/tag/v1.0.0)
+</div>
 
-1. Compare the SHA-256 of `AbqJobPilot-1.0.0-Windows-x64-Setup.exe` with the [release checksum](https://github.com/BrunelXian/AbqJobPilot/releases/download/v1.0.0/SHA256SUMS.txt). In PowerShell, run `Get-FileHash .\AbqJobPilot-1.0.0-Windows-x64-Setup.exe -Algorithm SHA256`. The installer is unsigned.
-2. Run Setup as your normal Windows user and open **AbqJobPilot-1.0.0** from Start. Python and Tk are included. Keep Projects outside the install directory.
-3. Choose **Project → New Project** or **Open Project**. The Project selector shows the active name and provides the recent-project list. You can use Project management and inspect the queue without Abaqus installed.
-4. Open **Settings → Abaqus Environments**. Choose **Auto Detect** or **Add Manually**, select your installation’s Abaqus BAT file, then choose **Set Default** and **Validate**. An individual Project can select another configured environment. Validation checks the launcher’s file identity and availability. Solver and license availability require separate checks.
+<img src="docs/images/desktop-batch.png" width="960" alt="Historical AbqJobPilot desktop with one Abaqus job running and five queued, results history, CPU and memory use, STA progress and a console log. Private fields are masked.">
+<!-- AGENT-READABLE DIAGRAM SUMMARY: Historical operational screenshot. One active job, five queued and ten history entries. The resource monitor, STA increments and console show the batch in progress. Exact AbqJobPilot build unknown. -->
 
-To open the GUI from this source branch with Windows x64 CPython 3.12 and Tcl/Tk, run `py -3.12-64 .\src\launch_gui.py --check`, then `py -3.12-64 .\src\launch_gui.py`.
+*Historical operational screenshot.* One job is running and five are queued. The STA panel and console show progress for the active job. The AbqJobPilot build is unknown. [v1.0.0 verification scope](docs/COMPATIBILITY.md#abaqus-execution)
 
-## From queue to evidence
+## What is AbqJobPilot?
 
-| Component | What you can establish |
-| --- | --- |
-| Project and Plan | Which Project instance, job revision, input identity, resource bounds and backend a request targets. |
-| Grant, Owner and Supervisor | A trusted operator approves a bounded operation. The authenticated Owner checks admission and accounts for the budget. The Supervisor manages permitted execution. |
-| Run and Receipt | Whether the original request was accepted, which Run and Attempt it created, and which lifecycle and validation evidence actually exists. |
-| Result provenance | Eligible operations can bind inputs and artifacts by SHA-256. ODB result extraction requires a separately scoped read authorization. Execution and extraction qualifications are reported independently of observed results. |
+AbqJobPilot gives engineers a Windows workspace for Abaqus jobs. Open a Project to inspect its queue, select a Run to see what happened, and read its Receipt to identify the accepted request. Scripts and AI agents can also query job records through structured interfaces.
 
-## Connect a research client
+The execution layer is lightweight. AbqJobPilot handles Projects and job records, while Abaqus performs numerical calculations. The GUI works independently of AI frameworks. Scripts use the CLI, and AI agents can connect through MCP. Solver work requires your own Abaqus installation and license.
 
-The installed `AbqJobPilotCLI\AbqJobPilotCLI.exe` serves Classic MCP with `mcp --project "<existing-project>"` and Agent-first MCP with `agent-mcp --project "<existing-project>"`. A live Agent-first session uses the original authenticated Owner connection. Store its connection document privately. Each transport uses standard input and output.
+## Three Ways to Use AbqJobPilot
 
-The installed 1.0.0 build passed real stdio initialization and discovery for five Classic and six Agent-first tools. UAT-100 verified Desktop read-only communication on the development baseline. A separate bounded TEST_ONLY execution test demonstrated same-Run readback using the Fake backend. [VeriCAE preview](https://github.com/BrunelXian/Goal-Driven-CAE-Orchestrator/tree/codex/vericae-0.5.5-public) · [Evidence and qualification limits](docs/research-preview-evidence.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/02-three-ways-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/02-three-ways-en-light.svg">
+  <img src="docs/images/02-three-ways-en-light.svg" width="900" alt="AI agents use MCP, scripts use the CLI, and engineers use the GUI. All three access AbqJobPilot. Abaqus is the external solver. General solver dispatch remains unavailable in v1.0.0.">
+</picture>
+<!-- AGENT-READABLE DIAGRAM SUMMARY: MCP for agents, CLI for scripts, GUI for engineers. The three solid arrows end at AbqJobPilot. The dashed line identifies a separately installed and licensed Abaqus solver. General solver dispatch is unavailable in v1.0.0. -->
 
-## Known limitations
+### MCP — AI Agent Integration
 
-- **General REAL execution remains unqualified.** INSTALL-02 still needs to bind the selected environment to general new Plans and revalidate it before dispatch. Version 1.0.0 ships with unprovisioned site contracts.
-- **An interrupted Owner requires reconciliation.** Preserve the original business key, Grant, Run, Attempt and Receipt. Query existing evidence before considering another submission. Unknown acceptance or execution carries no automatic retry or budget refund.
-- **Read a verdict in context.** A solver can complete while execution qualification remains `REVIEW_REQUIRED`. Historical INT-001 retained an overall `PARTIAL` verdict and its original failed extraction Receipt.
-- The installer passed non-administrator installation, startup and removal on the build host. Independent clean-machine acceptance remains pending.
+Connect an agent through the Model Context Protocol (MCP). Classic MCP can preview an Abaqus input file (`.inp`) and inspect a Project’s queue. Agent-first MCP can read a Run and its Receipt through the Project’s authenticated Owner. In v1.0.0, delegated submission is limited to preapproved `TEST_ONLY` Plans. VeriCAE is one client that uses this interface. [MCP setup](docs/INTERFACES.md#mcp) · [VeriCAE](https://github.com/BrunelXian/VeriCAE)
 
-[MIT license](LICENSE) · [Changelog](CHANGELOG.md)
+### CLI — Command-line Automation
+
+From the installation directory, open PowerShell and preview a two-CPU job. Replace the example paths with an existing Classic Project (containing `project.json`) and an existing Abaqus input file.
+
+```powershell
+.\AbqJobPilotCLI\AbqJobPilotCLI.exe `
+  classic preflight `
+  --project "C:\CAE\Bracket" `
+  --inp "C:\CAE\inputs\bracket.inp" `
+  --cpus 2 --json
+```
+
+Read `command_preview` for the proposed commands and `expected_odb_path` for the expected output location. Preflight checks the path and request parameters without starting Abaqus or checking out a license. [CLI guide](docs/INTERFACES.md#command-line)
+
+### Desktop GUI — Direct Job Management
+
+Create or reopen a Project, inspect its job queue, and select a Run to review its status and Receipt. The v1.0.0 desktop has no general `.inp` import or batch start. **Add Task** and **Start Queue** are reserved for a fixed simulation in specially marked `TEST_ONLY` builds. [Desktop guide](docs/INTERFACES.md#desktop-gui)
+
+## Getting Started
+
+1. **Install on Windows x64.** Download the unsigned installer, compare its SHA-256 with `SHA256SUMS.txt`, then run Setup as your normal Windows user. Python and Tk are included. [Installer and checksum](https://github.com/BrunelXian/AbqJobPilot/releases/tag/v1.0.0)
+2. **Open a Project.** Launch **AbqJobPilot-1.0.0** from Start. Choose **Project → New Project** or **Open Project**. Keep Projects outside the installation directory. [Project guide](docs/INTERFACES.md#desktop-gui)
+3. **Configure Abaqus.** In **Settings → Abaqus Environments**, use **Auto Detect** or **Add Manually** to select your Abaqus command BAT file. Choose **Set Default** and **Validate** to check the launcher. [Installation and configuration](docs/RELEASE_1_0_0.md#install-and-configure)
+4. **Connect a client.** Read job history from a script or bind an MCP client to a specific Project. [CLI guide](docs/INTERFACES.md#command-line) · [MCP guide](docs/INTERFACES.md#mcp)
+
+**v1.0.0 verification.** The Windows installer, desktop startup and MCP tool discovery passed on the build host. General-purpose REAL Plan environment binding and independent clean-machine installation remain open. See the scope of ODB extraction and the procedure after an Owner interruption in [Compatibility & Verification](docs/COMPATIBILITY.md).
+
+## Developers & Contributors
+
+Developed by **BrunelXian**. To report a problem, open an issue with the version, interface and steps to reproduce it. Pull requests with focused fixes or documentation improvements are welcome. [Issues](https://github.com/BrunelXian/AbqJobPilot/issues) · [Pull requests](https://github.com/BrunelXian/AbqJobPilot/pulls) · [MIT License](LICENSE)
