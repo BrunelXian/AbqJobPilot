@@ -1,0 +1,10 @@
+.gitattributes text eol=lf
+# Approved SVGs embed the upstream OFL notices verbatim.
+*.svg text eol=lf whitespace=-blank-at-eol
+*.py text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.woff -text
+*.woff2 -text
+*.png -text
+source/fonts/*-OFL.txt text eol=lf whitespace=-blank-at-eol

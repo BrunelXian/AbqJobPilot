@@ -1,0 +1,28 @@
+{
+  "labels": {
+    "Lightweight": "轻量化",
+    "A lightweight execution layer": "轻量级执行层",
+    "Standalone": "独立运行",
+    "Independent of AI frameworks": "无需依赖 AI 框架",
+    "Multi-interface": "多种接入方式",
+    "GUI · CLI · MCP": "GUI · CLI · MCP",
+    "AI Agents": "AI 智能体",
+    "Scripts & Automation": "脚本与自动化",
+    "Engineers": "工程师",
+    "Lightweight Execution Platform": "轻量级执行平台",
+    "Separately installed and licensed": "需单独安装并取得许可",
+    "General solver dispatch unavailable in v1.0.0": "v1.0.0 尚不支持通用求解作业提交",
+    "Three interface connections": "三个接入平台的接口",
+    "External solver relationship": "外部求解器关系"
+  },
+  "figures": {
+    "01-hero-principles": {
+      "title": "AbqJobPilot 设计原则",
+      "desc": "羽毛代表轻量化：AbqJobPilot 提供轻量级执行层。应用窗口代表独立运行：使用平台无需依赖 AI 框架。三个端口代表多种接入方式：GUI、CLI 和 MCP。"
+    },
+    "02-three-ways": {
+      "title": "AbqJobPilot 的三种接入方式",
+      "desc": "AI 智能体通过 MCP 接入，脚本与自动化通过 CLI 接入，工程师通过 GUI 接入。三条实线箭头分别指向同一个轻量级执行平台 AbqJobPilot。无箭头的虚线表示 Abaqus 是外部求解器，需单独安装并取得许可。v1.0.0 尚不支持通用求解作业提交。"
+    }
+  }
+}

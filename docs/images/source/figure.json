@@ -1,0 +1,101 @@
+{
+  "themes": {
+    "light": {
+      "paper": "#FFFEFA",
+      "ink": "#292D2B",
+      "muted": "#545C57",
+      "blue": "#DFEBF3",
+      "green": "#E1EEDB",
+      "gold": "#FAEEC5",
+      "violet": "#EAE2F3",
+      "sheet": "#F6F7F1",
+      "accent": "#486675"
+    },
+    "dark": {
+      "paper": "#171C20",
+      "ink": "#F0F0E8",
+      "muted": "#BFCDCA",
+      "blue": "#425A68",
+      "green": "#3D6050",
+      "gold": "#665536",
+      "violet": "#534862",
+      "sheet": "#262F32",
+      "accent": "#B3D2E4"
+    }
+  },
+  "hero": {
+    "canvas": [
+      744,
+      120
+    ],
+    "title": "AbqJobPilot design principles",
+    "desc": "A feather represents Lightweight: A lightweight execution layer. A single application window represents Standalone: Independent of AI frameworks. Three ports on one device represent Multi-interface: GUI · CLI · MCP.",
+    "centres": [
+      124,
+      372,
+      620
+    ],
+    "items": [
+      [
+        "lightweight",
+        "Lightweight",
+        "A lightweight execution layer",
+        "green"
+      ],
+      [
+        "standalone",
+        "Standalone",
+        "Independent of AI frameworks",
+        "blue"
+      ],
+      [
+        "ports",
+        "Multi-interface",
+        "GUI · CLI · MCP",
+        "gold"
+      ]
+    ]
+  },
+  "ways": {
+    "canvas": [
+      960,
+      360
+    ],
+    "title": "Three ways to use AbqJobPilot",
+    "desc": "MCP for AI agents, CLI for scripts and automation, and GUI for engineers are three equal entry points into AbqJobPilot, a lightweight execution platform. Solid arrows lead from each interface to the platform. A dashed line without an arrowhead identifies Abaqus as the separately installed and licensed solver. General solver dispatch is unavailable in v1.0.0.",
+    "entry_centres": [
+      174,
+      480,
+      786
+    ],
+    "entries": [
+      [
+        "agent",
+        "MCP",
+        "AI Agents",
+        "violet"
+      ],
+      [
+        "terminal",
+        "CLI",
+        "Scripts & Automation",
+        "gold"
+      ],
+      [
+        "desktop",
+        "GUI",
+        "Engineers",
+        "green"
+      ]
+    ],
+    "platform": [
+      "AbqJobPilot",
+      "Lightweight Execution Platform"
+    ],
+    "solver": [
+      "Abaqus",
+      "Separately installed and licensed"
+    ],
+    "boundary": "General solver dispatch unavailable in v1.0.0"
+  }
+}
